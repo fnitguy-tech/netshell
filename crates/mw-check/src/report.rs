@@ -249,6 +249,8 @@ fn json_numbers(items: impl IntoIterator<Item = usize>) -> String {
 pub fn raw_diff_label(command: &str) -> String {
     if LARGE_ROUTING_COMMANDS.contains(&command) {
         format!("{command} - Large routing evidence")
+    } else if command == crate::capture::CONTENT_PREVIEW_COMMAND {
+        format!("{command} - App-ID previews, content updates rather than the maintenance")
     } else {
         command.to_string()
     }

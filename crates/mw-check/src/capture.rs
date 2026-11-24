@@ -70,6 +70,21 @@ static NOT_ID_CHARS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[^a-z0-9]+"
 /// `### command ###` section headers, in file order.
 pub type Sections = IndexMap<String, Vec<String>>;
 
+/// The PAN-OS running config command, as the collector names it.
+pub const PANOS_CONFIG_COMMAND: &str = "show config running";
+
+/// Where the App-ID content previews go. A PAN-OS running config carries
+/// `shared { content-preview { application { ... } } }`: hundreds of
+/// application definitions that change with every content update, not
+/// with the maintenance. Diffed in the config section they bury the
+/// handful of lines the window changed, so [`parse_sections_str`] moves
+/// the block into this section of its own. It is still compared and
+/// reported, under its own heading.
+pub const CONTENT_PREVIEW_COMMAND: &str = "show config running: content-preview";
+
+/// The one line left in the config section where the block was.
+pub const CONTENT_PREVIEW_MARKER: &str = "content-preview { ... see the \"show config running: content-preview\" section }";
+
 /// Split a capture file into `{command: [raw lines]}` (no filtering).
 pub fn parse_sections(path: &Path) -> io::Result<Sections> {
     let bytes = fs::read(path)?;
@@ -125,7 +140,31 @@ pub fn parse_sections_str(text: &str) -> Sections {
         }
     }
 
+    split_content_preview(&mut sections);
     sections
+}
+
+/// Move the `content-preview { ... }` block of a PAN-OS running config
+/// into [`CONTENT_PREVIEW_COMMAND`], leaving [`CONTENT_PREVIEW_MARKER`]
+/// in its place. The block ends at the first `}` on the same indent as
+/// its opening line; nested closes sit deeper, so they can't end it
+/// early. A config without the block, or any other command, is left as
+/// it is.
+fn split_content_preview(sections: &mut Sections) {
+    let Some((start, end, indent)) = sections.get(PANOS_CONFIG_COMMAND).and_then(|config| {
+        let start = config.iter().position(|line| line.trim() == "content-preview {")?;
+        let indent = config[start].len() - config[start].trim_start().len();
+        let close = format!("{}}}", " ".repeat(indent));
+        let end = start + 1 + config[start + 1..].iter().position(|line| *line == close)?;
+        Some((start, end, indent))
+    }) else {
+        return;
+    };
+
+    let config = sections.get_mut(PANOS_CONFIG_COMMAND).expect("checked above");
+    let block: Vec<String> = config.drain(start..=end).collect();
+    config.insert(start, format!("{}{CONTENT_PREVIEW_MARKER}", " ".repeat(indent)));
+    sections.insert(CONTENT_PREVIEW_COMMAND.to_string(), block);
 }
 
 /// The header line for a command, as written to a capture. The

@@ -20,7 +20,11 @@ const NEVER_DIFFED: &[&str] = &[
 ];
 
 /// The running config is kept verbatim.
-const CONFIG_COMMANDS: &[&str] = &["show running-config", "show config running"];
+const CONFIG_COMMANDS: &[&str] = &[
+    "show running-config",
+    "show config running",
+    crate::capture::CONTENT_PREVIEW_COMMAND,
+];
 
 /// Line starts (after stripping) that are churn on every capture.
 const NOISY_STARTS: &[&str] = &[

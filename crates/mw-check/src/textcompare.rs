@@ -61,7 +61,11 @@ pub const NOISY_STARTS: &[&str] = &[
 ];
 
 /// Config output is compared verbatim: every character matters.
-const CONFIG_COMMANDS: &[&str] = &["show running-config", "show config running"];
+const CONFIG_COMMANDS: &[&str] = &[
+    "show running-config",
+    "show config running",
+    crate::capture::CONTENT_PREVIEW_COMMAND,
+];
 
 /// EOS route-map / prefix-list listings carry per-entry hit counters.
 const POLICY_COMMANDS: &[&str] = &["show route-map", "show ip prefix-list"];

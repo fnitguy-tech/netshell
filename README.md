@@ -336,8 +336,12 @@ Read a capture before you post it somewhere public.
 
 A raw `show` diff is noise on its own - uptimes, ARP timers, and BGP
 message counters all move every second. Each command gets a normalization
-rule that strips the churn, so what's left is real change. On top of
-that, the report understands:
+rule that strips the churn, so what's left is real change. A PAN-OS
+`show config running` also carries `shared > content-preview`, hundreds
+of App-ID previews that change with every content update; that block is
+diffed under its own heading, `show config running: content-preview`,
+so the config diff holds only what the window changed. On top of that,
+the report understands:
 
 - **BGP peers.** Summary tables (EOS, IOS, NX-OS) and PAN-OS peer
   blocks are parsed into per-peer state, prefix counts, and uptime. A
