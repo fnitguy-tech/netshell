@@ -47,6 +47,9 @@ podman run --rm \
   bash -c "pip install -q -r requirements.txt && python /crate/fixtures/parity/generate.py /src /crate"
 ```
 
+If your fix is in the Gitea `mw-check` repo, mount its `python/` folder as
+`/src` instead of the prepost-check clone.
+
 Then run `cargo test -p mw-check`. A change in Python's output shows up
 as a failing test.
 

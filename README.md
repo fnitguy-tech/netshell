@@ -12,6 +12,9 @@ change, capture them again after, and get told what actually changed.
 You get a quick text diff for the on-call view, and an interpreted HTML
 report with impact-rated findings for everyone else.
 
+This repository is `netshell`. It holds two crates: `mw`, the tool you
+run, and `netshell`, the SSH driver under it.
+
 ```text
 mw before NET-123 -r      capture before the change, secrets stripped
    (do the change)
@@ -19,8 +22,8 @@ mw after  NET-123 -r      capture after the change, quick text diff
 mw report NET-123         the interpreted HTML report
 ```
 
-One static binary for Windows, macOS and Linux. No Python, no venv,
-nothing to install. Every command it sends to a device is a read-only
+One binary per platform for Windows, macOS, and Linux, with no runtime to
+install; the Linux build is fully static. No Python, no venv. Every command it sends to a device is a read-only
 `show`. Arista EOS, Cisco IOS/IOS-XE/NX-OS/IOS-XR, Juniper Junos and
 Palo Alto PAN-OS over SSH, through this repository's own
 [`netshell`](crates/netshell/) driver.
@@ -522,8 +525,9 @@ users.
 ## Repository layout
 
 ```text
+bucket/               Scoop manifests the release workflow rewrites on main
 crates/mw-check/      the mw binary (package mw-check on crates.io)
-  src/commands/       before, after, report, notes, demo
+  src/commands/       init, before, after, report, notes, demo
   src/collect.rs      parallel SSH capture, zip packaging, the summary
                       line and exit code
   src/hostkeys.rs     which known-hosts file and host-key policy to use
