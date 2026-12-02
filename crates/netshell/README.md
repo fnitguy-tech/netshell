@@ -23,7 +23,7 @@ The names are netmiko's, so an inventory written for netmiko works
 unchanged. The Junos profile escapes a root login's FreeBSD shell with
 `cli` before doing anything else.
 
-## Changed in the next release
+## Changed in 0.2.0
 
 **Host keys are now checked by default.** Before, netshell accepted any
 host key, so anything on the path could pose as your switch and read
@@ -333,7 +333,7 @@ two crates (and the Windows icon build step) drop out of your build:
 
 ```toml
 [dependencies]
-netshell = { version = "0.1", default-features = false }
+netshell = { version = "0.3", default-features = false }
 ```
 
 `cargo install netshell` needs nothing extra, because `cli` is on by

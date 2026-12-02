@@ -1,6 +1,6 @@
 # NET-DEMO: fictional uplink migration at SITE-A
 
-Bundled pre/post captures so `python3 scripts/demo.py` can run the whole
+Bundled pre/post captures so `mw demo` can run the whole
 compare pipeline with no devices. Everything here is made up: RFC 5737 /
 RFC 6598 addresses, documentation ASNs (64496–64511), invented serials.
 

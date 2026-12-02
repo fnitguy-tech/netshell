@@ -19,6 +19,7 @@ and notes formats, is the
 [repository README](../../README.md). In short:
 
 ```text
+mw init                   make this folder ready: inventory/devices.example.yml and reports/
 mw before NET-123 -r      capture before the change, secrets stripped
 mw after  NET-123 -r      capture after the change, quick text diff
 mw notes  NET-123         start the write-up for the window
@@ -27,7 +28,8 @@ mw demo                   the whole workflow on bundled data, no devices
 ```
 
 Flags: `-u USER`, `-i FILE` (inventory), `-r` (strip secrets), `-n FILE`
-(notes, report only), `-H DIR` (demo output). Anything not given is
+(notes, report only), `-H DIR` (where `init` and `demo` write, default
+`$MW_HOME` or the current folder). Anything not given is
 prompted for; the SSH password is always prompted.
 
 ## Did the capture work?
